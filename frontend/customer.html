@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html ng-app="userApp">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customer CRUD</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin-right: 8px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+        th, td { padding: 8px; border: 1px solid #ccc; }
+        a { margin-right: 12px; }
+    </style>
+</head>
+
+<body ng-controller="CustomerCtrl">
+    <a href="index.html">Home</a>
+    <h1>Customer CRUD</h1>
+
+    <h2>Add / Update Customer</h2>
+    <form ng-submit="saveCustomer()">
+        <input type="text" ng-model="customer.name" placeholder="Name" required>
+        <input type="email" ng-model="customer.email" placeholder="Email" required>
+        <input type="text" ng-model="customer.phone" placeholder="Phone">
+        <input type="text" ng-model="customer.address" placeholder="Address">
+        <!-- optional: allow setting created date (leave empty to use server default) -->
+        <input type="datetime-local" ng-model="customer.created_at" placeholder="Created At">
+        
+        <button type="submit">{{ customer.id ? 'Update' : 'Add' }}</button>
+    </form>
+
+    <hr>
+
+    <h2>Customer List</h2>
+    <div id="debug">Open browser console to see logs.</div>
+    <table>
+        <tr>
+            <th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Created At</th><th>Actions</th>
+        </tr>
+        <tr ng-repeat="c in customers">{{customers}}
+            <td>{{c.name}}</td>
+            <td>{{c.email}}</td>
+            <td>{{c.phone}}</td>
+            <td>{{c.address}}</td>
+            <td>{{c.created_at}}</td>
+            <td>
+                <button ng-click="editCustomer(c)">Edit</button>
+                <button ng-click="deleteCustomer(c.id)">Delete</button>
+            </td>
+        </tr>
+        <tr ng-if="!customers || customers.length==0">
+            <td colspan="3">No customers found.</td>
+        </tr>
+    </table>
+</body>
+</html>

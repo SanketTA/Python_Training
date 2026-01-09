@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html ng-app="userApp">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User CRUD</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin-right: 8px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+        th, td { padding: 8px; border: 1px solid #ccc; }
+        a { margin-right: 12px; }
+    </style>
+</head>
+
+<body ng-controller="UserCtrl">
+    <a href="index.html">Home</a>
+    <h1>User CRUD</h1>
+
+    <h2>Add / Update User</h2>
+    <form ng-submit="saveUser()">
+        <input type="text" ng-model="user.name" placeholder="Name" required>
+        <input type="email" ng-model="user.email" placeholder="Email" required>
+        <input type="text" ng-model="user.phone" placeholder="Phone" required>
+        <button type="submit">{{ user.id ? 'Update' : 'Add' }}</button>
+    </form>
+
+    <hr>
+
+    <h2>User List</h2>
+    <div id="debug">Open browser console to see logs.</div>
+    <table>
+        <tr>
+            <th>Name</th><th>Email</th><th>Phone</th><th>Actions</th>
+        </tr>
+        <tr ng-repeat="u in users">
+            <td>{{u.name}}</td>
+            <td>{{u.email}}</td>
+            <td>{{u.phone}}</td>
+            <td>
+                <button ng-click="editUser(u)">Edit</button>
+                <button ng-click="deleteUser(u.id)">Delete</button>
+            </td>
+        </tr>
+        <tr ng-if="!users || users.length==0">
+            <td colspan="4">No users found.</td>
+        </tr>
+    </table>
+</body>
+</html>
